@@ -25,14 +25,13 @@
 |---|---|
 | 主控 | ESP32-S3 开发板 N16R8（16MB Flash + 8MB OPI PSRAM，CH343 串口桥） |
 | 姿态传感器 | MPU6050（I2C 地址 0x68） |
-| 小屏（可选） | 0.96" OLED SSD1306（I2C 地址 0x3C） |
 | 面包板 + 杜邦线 | 若干 |
 
 ## 接线
 
 ![接线示意](docs/wiring.svg)
 
-### 1. I2C 总线（MPU6050 与 OLED 共用）
+### 1. I2C 总线（MPU6050）
 
 | 模块引脚 | ESP32-S3 |
 |---|---|
@@ -40,10 +39,6 @@
 | MPU6050 GND | GND |
 | MPU6050 SDA | GPIO8 |
 | MPU6050 SCL | GPIO9 |
-| OLED VCC | 3V3 |
-| OLED GND | GND |
-| OLED SDA | GPIO8 |
-| OLED SCL | GPIO9 |
 
 ### 2. 板载
 
@@ -51,7 +46,7 @@
 |---|---|
 | WS2812 RGB | GPIO48（内置，无需接线） |
 
-> 面包板接线注意：断电接线；OLED 与 MPU6050 直接并联在同一对 SDA/SCL 上即可（I2C 地址不同：0x3C / 0x68）。
+> 面包板接线注意：断电接线；MPU6050 只需 4 根线（VCC/GND/SDA/SCL），直接插到开发板的 3V3/GND/GPIO8/GPIO9 即可，不需要上拉电阻。
 
 ## 运行
 

@@ -1,7 +1,7 @@
 /*
  * MPU6050 实时监听程序（加强版）—— 自己移动，自己看数据
  *
- * 接线（与 OLED 共用 I2C 总线）：
+ * 接线（I2C 总线，共 4 根线）：
  *   MPU6050 VCC -> ESP32 3V3
  *   MPU6050 GND -> ESP32 GND
  *   MPU6050 SCL -> ESP32 GPIO9
