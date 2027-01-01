@@ -1,0 +1,6 @@
+_edge_v2/
+game.js
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
