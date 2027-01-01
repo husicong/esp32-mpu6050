@@ -3,8 +3,6 @@
 用一块 ESP32-S3 + MPU6050，把开发板当游戏手柄：**倾斜/翻动物理板子，浏览器里的 3D 深空飞碟就跟着动**。
 纯前端 Three.js（本地 `three.min.js`，无需联网），Python 一个脚本做串口→本地 HTTP 桥。
 
-> 外加一个彩蛋：同一块板子 + ST7789 屏的「赛博鱼缸」`firmware/esp32_fishtank/`。
-
 ---
 
 ## 目录结构
@@ -18,8 +16,7 @@
 ├── docs/
 │   └── wiring.svg          # 接线示意图（GitHub 上直接看）
 └── firmware/
-    ├── esp32_mpu6050_monitor/   # 姿态数据固件（游戏必需）
-    └── esp32_fishtank/          # 赛博鱼缸固件（ST7789 240x320）
+    └── esp32_mpu6050_monitor/   # 姿态数据固件（游戏必需）
 ```
 
 ## 硬件清单
@@ -29,7 +26,6 @@
 | 主控 | ESP32-S3 开发板 N16R8（16MB Flash + 8MB OPI PSRAM，CH343 串口桥） |
 | 姿态传感器 | MPU6050（I2C 地址 0x68） |
 | 小屏（可选） | 0.96" OLED SSD1306（I2C 地址 0x3C） |
-| 彩屏（鱼缸用） | ST7789 240×320 SPI 8 针模块 |
 | 面包板 + 杜邦线 | 若干 |
 
 ## 接线
@@ -49,26 +45,13 @@
 | OLED SDA | GPIO8 |
 | OLED SCL | GPIO9 |
 
-### 2. ST7789 彩屏（SPI，鱼缸用）
-
-| 屏幕引脚 | ESP32-S3 | 说明 |
-|---|---|---|
-| VCC | 3V3 | **只能接 3.3V，别接 5V** |
-| GND | GND | 共地 |
-| SCL | GPIO12 | SPI SCK |
-| SDA | GPIO11 | SPI MOSI |
-| RES | GPIO21 | 复位 |
-| DC | GPIO14 | 数据/命令 |
-| CS | GPIO10 | 片选 |
-| BLK | 3V3 | 背光常亮 |
-
-### 3. 板载
+### 2. 板载
 
 | 器件 | 引脚 |
 |---|---|
 | WS2812 RGB | GPIO48（内置，无需接线） |
 
-> 面包板接线注意：断电接线；TFT 的 `SCL/SDA` 线尽量短（≤8cm），旁边并一根 GND 抗干扰；`BLK` 接 3V3 即常亮。
+> 面包板接线注意：断电接线；OLED 与 MPU6050 直接并联在同一对 SDA/SCL 上即可（I2C 地址不同：0x3C / 0x68）。
 
 ## 运行
 
@@ -141,10 +124,6 @@ ax=-0.02 ay=0.01 az=1.00 | gx=0.4 gy=-0.2 gz=0.0 | pitch=1.2 roll=-0.8
 ```json
 { "ok": true, "ax": 0.0, "ay": 0.0, "az": 1.0, "gx": 0.0, "gy": 0.0, "gz": 0.0, "pitch": 0.0, "roll": 0.0 }
 ```
-
-## 鱼缸彩蛋（可选）
-
-`firmware/esp32_fishtank/esp32_fishtank.ino`：320×240 横屏赛博鱼缸，海龟 + 3 只水母 + 1 条小丑鱼 + 34 根水草 + 气泡 + 光柱，全屏 RGB565 帧缓冲 + PSRAM 预渲染背景，约 9 fps。接线见上方 `ST7789 彩屏` 一节。
 
 ## License
 
